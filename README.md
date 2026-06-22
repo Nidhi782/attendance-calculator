@@ -3,8 +3,9 @@
 > **How many classes can you actually skip?**
 > The smart attendance calculator every Indian college student needs — daily.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://your-app.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://attendance-calculator-4cbf05xrg-nidhi782s-projects.vercel.app)
 [![Built for Digital Heroes](https://img.shields.io/badge/Built%20for-Digital%20Heroes-7c6ff7?style=for-the-badge)](https://digitalheroesco.com)
+[![GitHub](https://img.shields.io/badge/GitHub-Nidhi782-181717?style=for-the-badge&logo=github)](https://github.com/Nidhi782/attendance-calculator)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 ---
@@ -165,8 +166,8 @@ const AUTHOR_EMAIL = 'your@email.com';
 | Item | Details |
 |---|---|
 | **Tool** | AttendanceIQ — Attendance Calculator for Indian college students |
-| **Live URL** | [your-app.vercel.app](https://your-app.vercel.app) |
-| **GitHub** | [github.com/yourname/attendance-calculator](https://github.com/yourname/attendance-calculator) |
+| **Live URL** | [attendance-calculator-4cbf05xrg-nidhi782s-projects.vercel.app](https://attendance-calculator-4cbf05xrg-nidhi782s-projects.vercel.app) |
+| **GitHub** | [github.com/Nidhi782/attendance-calculator](https://github.com/Nidhi782/attendance-calculator) |
 | **Built with** | Google Antigravity + Claude Sonnet 4.6 |
 | **Cost** | ₹0 / $0 |
 
