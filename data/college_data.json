@@ -1,80 +1,129 @@
 {
-  "student": {
-    "name": "Rohan Sharma",
-    "rollNo": "21CS045",
-    "semester": "Semester 5",
-    "branch": "Computer Science Engineering",
-    "college": "Mumbai Institute of Technology",
-    "academicYear": "2024–25",
-    "division": "B",
-    "lastUpdated": "2026-06-20"
-  },
+  "college": "Mumbai Institute of Technology",
+  "academicYear": "2025–26",
+  "semester": "Semester 5",
   "policy": {
     "requiredThreshold": 75,
     "condonationLimit": 10,
-    "note": "Students below 65% are not eligible for examinations."
+    "note": "Students below 65% are not eligible for end-semester examinations."
   },
   "subjects": [
-    {
-      "code": "CS501",
-      "name": "Theory of Computation",
-      "faculty": "Prof. A. Kulkarni",
-      "totalClasses": 52,
-      "attended": 38,
-      "type": "Theory"
-    },
-    {
-      "code": "CS502",
-      "name": "Database Management Systems",
-      "faculty": "Prof. S. Mehta",
-      "totalClasses": 48,
-      "attended": 44,
-      "type": "Theory"
-    },
-    {
-      "code": "CS503",
-      "name": "Computer Networks",
-      "faculty": "Prof. R. Joshi",
-      "totalClasses": 50,
-      "attended": 35,
-      "type": "Theory"
-    },
-    {
-      "code": "CS504",
-      "name": "Operating Systems",
-      "faculty": "Prof. P. Desai",
-      "totalClasses": 46,
-      "attended": 46,
-      "type": "Theory"
-    },
-    {
-      "code": "CS551",
-      "name": "DBMS Laboratory",
-      "faculty": "Prof. S. Mehta",
-      "totalClasses": 24,
-      "attended": 16,
-      "type": "Practical"
-    },
-    {
-      "code": "CS552",
-      "name": "CN Laboratory",
-      "faculty": "Prof. R. Joshi",
-      "totalClasses": 22,
-      "attended": 20,
-      "type": "Practical"
-    },
-    {
-      "code": "HS501",
-      "name": "Engineering Economics",
-      "faculty": "Prof. N. Patil",
-      "totalClasses": 40,
-      "attended": 28,
-      "type": "Theory"
-    }
+    { "code": "CS501", "name": "Theory of Computation",        "faculty": "Prof. A. Kulkarni", "type": "Theory"    },
+    { "code": "CS502", "name": "Database Management Systems",   "faculty": "Prof. S. Mehta",    "type": "Theory"    },
+    { "code": "CS503", "name": "Computer Networks",             "faculty": "Prof. R. Joshi",    "type": "Theory"    },
+    { "code": "CS504", "name": "Operating Systems",             "faculty": "Prof. P. Desai",    "type": "Theory"    },
+    { "code": "CS505", "name": "Software Engineering",          "faculty": "Prof. V. Sharma",   "type": "Theory"    },
+    { "code": "CS551", "name": "DBMS Laboratory",               "faculty": "Prof. S. Mehta",    "type": "Practical" },
+    { "code": "CS552", "name": "CN Laboratory",                 "faculty": "Prof. R. Joshi",    "type": "Practical" }
   ],
-  "summary": {
-    "totalClassesHeld": 282,
-    "totalClassesAttended": 227,
-    "overallPercentage": 80.5
-  }
+  "students": [
+    {
+      "rollNo": "21CS041",
+      "name": "Aarav Mehta",
+      "branch": "Computer Science Engineering",
+      "division": "A",
+      "lastUpdated": "2026-06-20",
+      "attendance": [52, 48, 50, 46, 44, 24, 22],
+      "attended":   [48, 44, 46, 44, 40, 22, 20]
+    },
+    {
+      "rollNo": "21CS042",
+      "name": "Priya Sharma",
+      "branch": "Computer Science Engineering",
+      "division": "A",
+      "lastUpdated": "2026-06-20",
+      "attendance": [52, 48, 50, 46, 44, 24, 22],
+      "attended":   [35, 30, 32, 28, 30, 14, 12]
+    },
+    {
+      "rollNo": "21CS043",
+      "name": "Kabir Singh",
+      "branch": "Computer Science Engineering",
+      "division": "A",
+      "lastUpdated": "2026-06-20",
+      "attendance": [52, 48, 50, 46, 44, 24, 22],
+      "attended":   [52, 48, 50, 46, 44, 24, 22]
+    },
+    {
+      "rollNo": "21CS044",
+      "name": "Sneha Patil",
+      "branch": "Computer Science Engineering",
+      "division": "A",
+      "lastUpdated": "2026-06-20",
+      "attendance": [52, 48, 50, 46, 44, 24, 22],
+      "attended":   [40, 36, 38, 38, 35, 18, 17]
+    },
+    {
+      "rollNo": "21CS045",
+      "name": "Rohan Sharma",
+      "branch": "Computer Science Engineering",
+      "division": "B",
+      "lastUpdated": "2026-06-20",
+      "attendance": [52, 48, 50, 46, 44, 24, 22],
+      "attended":   [38, 44, 35, 46, 32, 16, 20]
+    },
+    {
+      "rollNo": "21CS046",
+      "name": "Divya Nair",
+      "branch": "Computer Science Engineering",
+      "division": "B",
+      "lastUpdated": "2026-06-20",
+      "attendance": [52, 48, 50, 46, 44, 24, 22],
+      "attended":   [28, 24, 26, 22, 24, 12, 10]
+    },
+    {
+      "rollNo": "21CS047",
+      "name": "Arjun Verma",
+      "branch": "Computer Science Engineering",
+      "division": "B",
+      "lastUpdated": "2026-06-20",
+      "attendance": [52, 48, 50, 46, 44, 24, 22],
+      "attended":   [45, 42, 44, 40, 38, 20, 19]
+    },
+    {
+      "rollNo": "21CS048",
+      "name": "Ananya Desai",
+      "branch": "Computer Science Engineering",
+      "division": "B",
+      "lastUpdated": "2026-06-20",
+      "attendance": [52, 48, 50, 46, 44, 24, 22],
+      "attended":   [50, 46, 48, 44, 42, 23, 21]
+    },
+    {
+      "rollNo": "21CS049",
+      "name": "Rahul Gupta",
+      "branch": "Computer Science Engineering",
+      "division": "B",
+      "lastUpdated": "2026-06-20",
+      "attendance": [52, 48, 50, 46, 44, 24, 22],
+      "attended":   [32, 26, 30, 25, 28, 13, 11]
+    },
+    {
+      "rollNo": "21CS050",
+      "name": "Ishika Joshi",
+      "branch": "Computer Science Engineering",
+      "division": "B",
+      "lastUpdated": "2026-06-20",
+      "attendance": [52, 48, 50, 46, 44, 24, 22],
+      "attended":   [42, 40, 43, 38, 36, 19, 18]
+    },
+    {
+      "rollNo": "21CS051",
+      "name": "Vikram Reddy",
+      "branch": "Computer Science Engineering",
+      "division": "C",
+      "lastUpdated": "2026-06-20",
+      "attendance": [52, 48, 50, 46, 44, 24, 22],
+      "attended":   [20, 18, 22, 18, 20, 8, 7]
+    },
+    {
+      "rollNo": "21CS052",
+      "name": "Meera Iyer",
+      "branch": "Computer Science Engineering",
+      "division": "C",
+      "lastUpdated": "2026-06-20",
+      "attendance": [52, 48, 50, 46, 44, 24, 22],
+      "attended":   [47, 45, 47, 43, 41, 22, 20]
+    }
+  ]
 }

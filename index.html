@@ -40,42 +40,91 @@
       <p class="hero-sub">Stop guessing. Get your exact bunk budget — or your attendance rescue plan — in seconds.</p>
     </section>
 
-    <!-- ── COLLEGE PORTAL BANNER ── -->
-    <div class="portal-banner" id="portal-banner">
-      <div class="portal-banner-left">
-        <span class="portal-icon">🏛️</span>
-        <div>
-          <div class="portal-banner-title">College Portal Sync</div>
-          <div class="portal-banner-sub">Simulate fetching live data from your college ERP / backend</div>
-        </div>
-      </div>
-      <button class="portal-fetch-btn" id="portal-fetch-btn" onclick="fetchCollegeData()">⬇ Load Sample Data</button>
-    </div>
+    <!-- ══════════════════════════════════════
+         ROLL NUMBER LOOKUP SECTION
+    ══════════════════════════════════════ -->
+    <div class="portal-section" id="portal-section">
 
-    <!-- Fetch Status -->
-    <div class="fetch-status" id="fetch-status" style="display:none;"></div>
+      <!-- Header row -->
+      <div class="portal-section-header">
+        <div class="portal-section-left">
+          <span class="portal-icon">🏛️</span>
+          <div>
+            <div class="portal-banner-title">College Portal Lookup</div>
+            <div class="portal-banner-sub">Enter your Roll Number to fetch attendance from the backend</div>
+          </div>
+        </div>
+        <button class="portal-collapse-btn" id="portal-collapse-btn" onclick="togglePortal()" title="Collapse">▲</button>
+      </div>
 
-    <!-- Student Profile Card (shown after fetch) -->
-    <div class="student-profile-card" id="student-profile-card" style="display:none;">
-      <div class="profile-header">
-        <div class="profile-avatar" id="profile-avatar">RS</div>
-        <div class="profile-info">
-          <div class="profile-name" id="profile-name">—</div>
-          <div class="profile-meta" id="profile-meta">—</div>
+      <!-- Lookup Body -->
+      <div class="portal-body" id="portal-body">
+
+        <!-- Roll Number Input -->
+        <div class="roll-lookup-row">
+          <div class="roll-input-wrapper" id="roll-input-wrapper">
+            <span class="roll-input-icon">🎓</span>
+            <input
+              type="text"
+              id="roll-number-input"
+              class="roll-input"
+              placeholder="e.g. 21CS045"
+              maxlength="10"
+              autocomplete="off"
+              oninput="onRollInput()"
+              onkeydown="if(event.key==='Enter') lookupStudent()"
+            />
+            <button class="roll-clear-btn" id="roll-clear-btn" onclick="clearRollInput()" style="display:none;">✕</button>
+          </div>
+          <button class="roll-search-btn" id="roll-search-btn" onclick="lookupStudent()">
+            <span id="roll-search-label">Search</span>
+          </button>
         </div>
-        <div class="profile-overall">
-          <div class="profile-pct" id="profile-pct">—</div>
-          <div class="profile-pct-label">Overall</div>
+
+        <!-- Suggestions Dropdown -->
+        <div class="roll-suggestions" id="roll-suggestions"></div>
+
+        <!-- Hint Pills (quick-fill sample roll numbers) -->
+        <div class="roll-hints" id="roll-hints">
+          <span class="roll-hints-label">Try:</span>
+          <button class="roll-hint-pill" onclick="fillRoll('21CS041')">21CS041</button>
+          <button class="roll-hint-pill" onclick="fillRoll('21CS045')">21CS045</button>
+          <button class="roll-hint-pill" onclick="fillRoll('21CS046')">21CS046 🔴</button>
+          <button class="roll-hint-pill" onclick="fillRoll('21CS051')">21CS051 🚨</button>
+          <button class="roll-hint-pill" onclick="fillRoll('21CS043')">21CS043 ✨</button>
         </div>
-      </div>
-      <div class="profile-tags" id="profile-tags"></div>
-      <div class="profile-policy" id="profile-policy"></div>
-      <div class="profile-actions">
-        <button class="profile-action-btn" onclick="applyToQuickCheck()">📊 Load Overall → Quick Check</button>
-        <button class="profile-action-btn" onclick="applyToSubjects()">📚 Load All Subjects → Tracker</button>
-        <button class="profile-clear-btn" onclick="clearPortalData()">✕ Clear</button>
-      </div>
-    </div>
+
+        <!-- Fetch Status Bar -->
+        <div class="fetch-status" id="fetch-status" style="display:none;"></div>
+
+        <!-- Student Profile Card -->
+        <div class="student-profile-card" id="student-profile-card" style="display:none;">
+          <div class="profile-header">
+            <div class="profile-avatar" id="profile-avatar">RS</div>
+            <div class="profile-info">
+              <div class="profile-name" id="profile-name">—</div>
+              <div class="profile-meta" id="profile-meta">—</div>
+            </div>
+            <div class="profile-overall">
+              <div class="profile-pct" id="profile-pct">—</div>
+              <div class="profile-pct-label">Overall</div>
+            </div>
+          </div>
+
+          <!-- Subject Attendance Mini-Table -->
+          <div class="subject-mini-table" id="subject-mini-table"></div>
+
+          <div class="profile-tags" id="profile-tags"></div>
+          <div class="profile-policy" id="profile-policy"></div>
+          <div class="profile-actions">
+            <button class="profile-action-btn" onclick="applyToQuickCheck()">📊 Load Overall → Quick Check</button>
+            <button class="profile-action-btn" onclick="applyToSubjects()">📚 Load Subjects → Tracker</button>
+            <button class="profile-clear-btn" onclick="clearPortalData()">✕ Clear</button>
+          </div>
+        </div>
+
+      </div><!-- /portal-body -->
+    </div><!-- /portal-section -->
 
     <!-- ── TABS ── -->
     <div class="tab-bar" role="tablist">
@@ -144,14 +193,12 @@
 
         <!-- Result Cards Row -->
         <div class="result-grid">
-          <!-- Can Miss -->
           <div class="card result-card" id="card-can-miss">
             <div class="result-icon">😎</div>
             <div class="result-title">Classes You Can Miss</div>
             <div class="result-number" id="can-miss-number">–</div>
             <div class="result-desc" id="can-miss-desc">–</div>
           </div>
-          <!-- Must Attend -->
           <div class="card result-card" id="card-must-attend">
             <div class="result-icon">📖</div>
             <div class="result-title">Classes to Attend Straight</div>
@@ -181,7 +228,7 @@
       <!-- Empty state -->
       <div class="empty-state" id="empty-state">
         <div class="empty-icon">🧮</div>
-        <p>Enter your classes above to see your attendance analysis</p>
+        <p>Enter your classes above <strong>or</strong> search your roll number above to auto-fill</p>
       </div>
 
     </div>
@@ -193,7 +240,7 @@
         <p class="subjects-hint">Track each subject individually. Colour changes based on your threshold.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button class="add-subject-btn" id="add-subject-btn" onclick="addSubject()">+ Add Subject</button>
-          <button class="add-subject-btn" style="border-style:solid;color:var(--accent-2);" onclick="fetchCollegeData().then(()=>applyToSubjects())" id="import-subjects-btn">⬇ Import from Portal</button>
+          <button class="add-subject-btn" style="border-style:solid;color:var(--accent-2);" onclick="applyToSubjects()" id="import-subjects-btn">⬇ Import from Portal</button>
         </div>
       </div>
 
@@ -201,7 +248,7 @@
 
       <div class="empty-state" id="subjects-empty" style="display:none;">
         <div class="empty-icon">📚</div>
-        <p>No subjects yet — hit "+ Add Subject" to start tracking</p>
+        <p>No subjects yet — search your roll number above or hit "+ Add Subject"</p>
       </div>
 
       <!-- Summary Row -->
