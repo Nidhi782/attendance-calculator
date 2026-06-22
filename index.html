@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AttendanceIQ — Smart Attendance Calculator for Indian Students</title>
+  <meta name="description" content="Know exactly how many classes you can skip — or how many you need to attend — to stay above 75%. Free, instant, no ads." />
+  <meta name="keywords" content="attendance calculator, 75% attendance, college attendance, bunk calculator, India college" />
+  <meta property="og:title" content="AttendanceIQ — Attendance Calculator" />
+  <meta property="og:description" content="How many classes can you miss? Find out instantly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="app-wrapper">
+
+    <!-- ── HEADER ── -->
+    <header class="site-header">
+      <div class="logo">
+        <span class="logo-icon">📐</span>
+        <span class="logo-text">Attendance<span class="logo-accent">IQ</span></span>
+      </div>
+      <a href="https://digitalheroesco.com" target="_blank" rel="noopener" class="dh-btn" id="dh-link">
+        Built for Digital Heroes
+      </a>
+    </header>
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+      <div class="hero-badge">🎓 Every Indian College Student's Daily Question</div>
+      <h1 class="hero-title">How many classes<br /><span class="gradient-text">can you actually skip?</span></h1>
+      <p class="hero-sub">Stop guessing. Get your exact bunk budget — or your attendance rescue plan — in seconds.</p>
+    </section>
+
+    <!-- ── TABS ── -->
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" id="tab-quick" role="tab" aria-selected="true" onclick="switchTab('quick')">⚡ Quick Check</button>
+      <button class="tab-btn" id="tab-subjects" role="tab" aria-selected="false" onclick="switchTab('subjects')">📚 Subject Tracker</button>
+    </div>
+
+    <!-- ══════════ QUICK CHECK PANEL ══════════ -->
+    <div class="panel" id="panel-quick">
+
+      <!-- Threshold Slider -->
+      <div class="card threshold-card">
+        <div class="card-label">
+          <span>🎯 Required Attendance Threshold</span>
+          <span class="threshold-display" id="threshold-display">75%</span>
+        </div>
+        <div class="slider-wrapper">
+          <input type="range" id="threshold-slider" min="50" max="100" value="75" step="1" oninput="onThresholdChange()" />
+          <div class="slider-track-fill" id="slider-track-fill"></div>
+        </div>
+        <div class="slider-labels"><span>50%</span><span>75%</span><span>100%</span></div>
+      </div>
+
+      <!-- Input Cards -->
+      <div class="inputs-grid">
+        <div class="card input-card" id="card-total">
+          <label for="total-classes">Total Classes Held</label>
+          <div class="input-wrapper">
+            <input type="number" id="total-classes" min="0" max="9999" placeholder="e.g. 80" oninput="calculate()" />
+            <span class="input-icon">📅</span>
+          </div>
+          <p class="input-hint">How many classes have happened so far?</p>
+        </div>
+        <div class="card input-card" id="card-attended">
+          <label for="attended-classes">Classes Attended</label>
+          <div class="input-wrapper">
+            <input type="number" id="attended-classes" min="0" max="9999" placeholder="e.g. 55" oninput="calculate()" />
+            <span class="input-icon">✅</span>
+          </div>
+          <p class="input-hint">How many have you actually been to?</p>
+        </div>
+      </div>
+
+      <!-- Result Section -->
+      <div class="result-section" id="result-section" style="display:none;">
+
+        <!-- Attendance Meter -->
+        <div class="card meter-card">
+          <div class="meter-header">
+            <div>
+              <div class="meter-label">Current Attendance</div>
+              <div class="meter-percent" id="meter-percent">–</div>
+            </div>
+            <div class="status-badge" id="status-badge">–</div>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fg" id="progress-bar"></div>
+            <div class="threshold-marker" id="threshold-marker"></div>
+          </div>
+          <div class="progress-labels">
+            <span>0%</span>
+            <span id="progress-label-threshold">75%</span>
+            <span>100%</span>
+          </div>
+        </div>
+
+        <!-- Result Cards Row -->
+        <div class="result-grid">
+          <!-- Can Miss -->
+          <div class="card result-card" id="card-can-miss">
+            <div class="result-icon">😎</div>
+            <div class="result-title">Classes You Can Miss</div>
+            <div class="result-number" id="can-miss-number">–</div>
+            <div class="result-desc" id="can-miss-desc">–</div>
+          </div>
+          <!-- Must Attend -->
+          <div class="card result-card" id="card-must-attend">
+            <div class="result-icon">📖</div>
+            <div class="result-title">Classes to Attend Straight</div>
+            <div class="result-number" id="must-attend-number">–</div>
+            <div class="result-desc" id="must-attend-desc">–</div>
+          </div>
+        </div>
+
+        <!-- Scenario Simulator -->
+        <div class="card simulator-card">
+          <div class="sim-header">
+            <span class="sim-title">🔮 Scenario Simulator</span>
+            <span class="sim-hint">Drag to explore what-ifs</span>
+          </div>
+          <div class="sim-row">
+            <label for="sim-slider">If I miss <strong id="sim-miss-count">0</strong> more class(es):</label>
+            <input type="range" id="sim-slider" min="0" max="50" value="0" oninput="simulateMiss()" />
+          </div>
+          <div class="sim-result" id="sim-result">–</div>
+        </div>
+
+        <!-- Bunk Tip -->
+        <div class="tip-banner" id="tip-banner"></div>
+
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">🧮</div>
+        <p>Enter your classes above to see your attendance analysis</p>
+      </div>
+
+    </div>
+
+    <!-- ══════════ SUBJECT TRACKER PANEL ══════════ -->
+    <div class="panel hidden" id="panel-subjects">
+
+      <div class="subjects-toolbar">
+        <p class="subjects-hint">Track each subject individually. Colour changes based on your threshold.</p>
+        <button class="add-subject-btn" id="add-subject-btn" onclick="addSubject()">+ Add Subject</button>
+      </div>
+
+      <div class="subjects-list" id="subjects-list"></div>
+
+      <div class="empty-state" id="subjects-empty" style="display:none;">
+        <div class="empty-icon">📚</div>
+        <p>No subjects yet — hit "+ Add Subject" to start tracking</p>
+      </div>
+
+      <!-- Summary Row -->
+      <div class="subjects-summary" id="subjects-summary" style="display:none;">
+        <div class="summary-card" id="summary-safe">
+          <div class="summary-num" id="summary-safe-num">0</div>
+          <div class="summary-label">🟢 Safe</div>
+        </div>
+        <div class="summary-card" id="summary-border">
+          <div class="summary-num" id="summary-border-num">0</div>
+          <div class="summary-label">🟡 Borderline</div>
+        </div>
+        <div class="summary-card" id="summary-danger">
+          <div class="summary-num" id="summary-danger-num">0</div>
+          <div class="summary-label">🔴 Danger</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── FOOTER ── -->
+    <footer class="site-footer">
+      <div class="footer-author">
+        <span>Made by</span>
+        <strong id="author-name">Your Name</strong>
+        <span>·</span>
+        <a href="mailto:your@email.com" id="author-email">your@email.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://digitalheroesco.com" target="_blank" rel="noopener" class="dh-btn dh-btn-sm">Built for Digital Heroes</a>
+      </div>
+    </footer>
+
+  </div><!-- /app-wrapper -->
+
+  <script src="app.js"></script>
+</body>
+</html>
