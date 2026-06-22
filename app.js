@@ -9,9 +9,9 @@ let threshold = 75;
 let subjects = [];
 let subjectIdCounter = 0;
 
-/* ── Author Info (edit these before deploying) ── */
-const AUTHOR_NAME  = 'Your Name';
-const AUTHOR_EMAIL = 'your@email.com';
+
+const AUTHOR_NAME  = 'Nidhi Kumari';
+const AUTHOR_EMAIL = 'nidhikri445@gmail.com';
 
 /* ── Init ── */
 document.addEventListener('DOMContentLoaded', () => {
@@ -458,3 +458,166 @@ function escHtml(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 }
+
+/* ═══════════════════════════════════════════
+   COLLEGE PORTAL — DATA FETCH & DISPLAY
+   In a real app, replace the fetch URL with
+   your college ERP API endpoint, e.g.:
+   fetch('https://erp.college.ac.in/api/attendance?roll=21CS045&token=...')
+═══════════════════════════════════════════ */
+
+let portalData = null;
+
+async function fetchCollegeData() {
+  const btn       = document.getElementById('portal-fetch-btn');
+  const statusEl  = document.getElementById('fetch-status');
+  const profileEl = document.getElementById('student-profile-card');
+
+  btn.disabled = true;
+  profileEl.style.display = 'none';
+  showFetchStatus('loading', '<div class="spinner"></div> Connecting to college ERP server...');
+
+  await sleep(450);
+  showFetchStatus('loading', '<div class="spinner"></div> Authenticating with portal...');
+  await sleep(550);
+  showFetchStatus('loading', '<div class="spinner"></div> Fetching attendance records...');
+  await sleep(600);
+
+  try {
+    const res = await fetch('./data/college_data.json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    portalData = data;
+
+    showFetchStatus('success', '✅ Data synced — ' + data.subjects.length + ' subjects loaded from <strong>' + escHtml(data.student.college) + '</strong>');
+    renderStudentProfile(data);
+    profileEl.style.display = 'block';
+
+    const pol = data.policy && data.policy.requiredThreshold ? data.policy.requiredThreshold : 75;
+    document.getElementById('threshold-slider').value = pol;
+    onThresholdChange();
+
+    showToast('📡 Synced ' + data.subjects.length + ' subjects · Threshold set to ' + pol + '%');
+  } catch (err) {
+    showFetchStatus('error', '❌ Connection failed: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '↻ Refresh Data';
+  }
+  return portalData;
+}
+
+function renderStudentProfile(data) {
+  const s = data.student;
+  const initials = s.name.split(' ').map(function(w){ return w[0]; }).join('').substring(0, 2).toUpperCase();
+  document.getElementById('profile-avatar').textContent = initials;
+  document.getElementById('profile-name').innerHTML = escHtml(s.name) + ' <span class="data-source-badge">🔗 ERP Live</span>';
+  document.getElementById('profile-meta').innerHTML = escHtml(s.rollNo) + ' &nbsp;·&nbsp; ' + escHtml(s.branch) + '<br>' + escHtml(s.college) + ' &nbsp;·&nbsp; ' + escHtml(s.semester);
+
+  const overallPct = data.summary.overallPercentage.toFixed(1);
+  document.getElementById('profile-pct').textContent = overallPct + '%';
+
+  const tags = [
+    { text: s.academicYear, accent: false },
+    { text: 'Div ' + s.division, accent: false },
+    { text: data.subjects.length + ' Subjects', accent: true },
+    { text: 'Updated ' + formatDate(s.lastUpdated), accent: false }
+  ];
+  document.getElementById('profile-tags').innerHTML = tags.map(function(t) {
+    return '<span class="profile-tag ' + (t.accent ? 'accent' : '') + '">' + escHtml(t.text) + '</span>';
+  }).join('');
+
+  const p = data.policy;
+  document.getElementById('profile-policy').innerHTML =
+    '⚖️ <strong>College Policy:</strong> Minimum <strong>' + p.requiredThreshold + '%</strong> required &nbsp;·&nbsp; Condonation up to <strong>' + p.condonationLimit + '%</strong> &nbsp;·&nbsp; ' + escHtml(p.note);
+}
+
+function applyToQuickCheck() {
+  if (!portalData) { showToast('⚠️ Load portal data first'); return; }
+  document.getElementById('total-classes').value    = portalData.summary.totalClassesHeld;
+  document.getElementById('attended-classes').value = portalData.summary.totalClassesAttended;
+  calculate();
+  switchTab('quick');
+  showToast('📊 Overall data loaded into Quick Check');
+}
+
+function applyToSubjects() {
+  if (!portalData) { showToast('⚠️ Load portal data first'); return; }
+  subjects = [];
+  subjectIdCounter = 0;
+  portalData.subjects.forEach(function(s) {
+    subjects.push({ id: subjectIdCounter++, name: s.name, total: s.totalClasses, attended: s.attended, code: s.code || '', faculty: s.faculty || '', type: s.type || '' });
+  });
+  saveSubjects();
+  renderSubjectsFromPortal();
+  switchTab('subjects');
+  showToast('📚 ' + subjects.length + ' subjects loaded into tracker');
+}
+
+function renderSubjectsFromPortal() {
+  const list    = document.getElementById('subjects-list');
+  const empty   = document.getElementById('subjects-empty');
+  const summary = document.getElementById('subjects-summary');
+  list.innerHTML = '';
+  if (subjects.length === 0) { empty.style.display = 'block'; summary.style.display = 'none'; return; }
+  empty.style.display   = 'none';
+  summary.style.display = 'grid';
+
+  subjects.forEach(function(subj) {
+    const total    = parseFloat(subj.total)    || 0;
+    const attended = parseFloat(subj.attended) || 0;
+    const stat = getStatus(attended, total);
+    const pctText  = stat.pct !== null ? stat.pct.toFixed(1) + '%' : '—';
+    const pctColor = stat.status === 'safe' ? 'var(--green)' : stat.status === 'border' ? 'var(--yellow)' : stat.status === 'danger' ? 'var(--red)' : 'var(--text-muted)';
+    const typeBadge = subj.type ? '<span class="profile-tag" style="padding:2px 8px;font-size:0.62rem;">' + escHtml(subj.type) + '</span>' : '';
+    const card = document.createElement('div');
+    card.className = 'subject-card ' + stat.status + '-card';
+    card.id = 'subj-card-' + subj.id;
+    card.innerHTML = '<div>'
+      + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">'
+      + (subj.code ? '<span class="subj-code">' + escHtml(subj.code) + '</span>' : '') + typeBadge + '</div>'
+      + '<input class="subj-name-input" type="text" placeholder="Subject name..." value="' + escHtml(subj.name) + '" oninput="onSubjectChange(' + subj.id + ', \'name\', this.value)" />'
+      + (subj.faculty ? '<div class="subj-faculty">👤 ' + escHtml(subj.faculty) + '</div>' : '')
+      + '</div>'
+      + '<div class="subj-input-group"><label>Total</label><input class="subj-num-input" type="number" min="0" value="' + subj.total + '" oninput="onSubjectChange(' + subj.id + ', \'total\', this.value)" /></div>'
+      + '<div class="subj-input-group"><label>Attended</label><input class="subj-num-input" type="number" min="0" value="' + subj.attended + '" oninput="onSubjectChange(' + subj.id + ', \'attended\', this.value)" /></div>'
+      + '<span class="subj-percent" style="color:' + pctColor + '">' + pctText + '</span>'
+      + '<span class="subj-status">' + stat.emoji + '</span>'
+      + '<button class="subj-delete-btn" onclick="removeSubject(' + subj.id + ')" title="Remove">✕</button>';
+    list.appendChild(card);
+  });
+  updateSubjectSummary();
+}
+
+function clearPortalData() {
+  portalData = null;
+  document.getElementById('student-profile-card').style.display = 'none';
+  document.getElementById('fetch-status').style.display = 'none';
+  document.getElementById('portal-fetch-btn').textContent = '⬇ Load Sample Data';
+  showToast('🗑️ Portal data cleared');
+}
+
+function showFetchStatus(type, html) {
+  const el = document.getElementById('fetch-status');
+  el.style.display = 'flex';
+  el.className = 'fetch-status ' + type;
+  el.innerHTML = html;
+}
+
+let _toastTimeout;
+function showToast(msg) {
+  let toast = document.getElementById('global-toast');
+  if (!toast) { toast = document.createElement('div'); toast.id = 'global-toast'; toast.className = 'toast'; document.body.appendChild(toast); }
+  toast.textContent = msg;
+  clearTimeout(_toastTimeout);
+  void toast.offsetWidth;
+  toast.classList.add('show');
+  _toastTimeout = setTimeout(function() { toast.classList.remove('show'); }, 3000);
+}
+
+function formatDate(dateStr) {
+  try { return new Date(dateStr).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  catch(e) { return dateStr; }
+}
+
+function sleep(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }

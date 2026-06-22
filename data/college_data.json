@@ -1,0 +1,80 @@
+{
+  "student": {
+    "name": "Rohan Sharma",
+    "rollNo": "21CS045",
+    "semester": "Semester 5",
+    "branch": "Computer Science Engineering",
+    "college": "Mumbai Institute of Technology",
+    "academicYear": "2024–25",
+    "division": "B",
+    "lastUpdated": "2026-06-20"
+  },
+  "policy": {
+    "requiredThreshold": 75,
+    "condonationLimit": 10,
+    "note": "Students below 65% are not eligible for examinations."
+  },
+  "subjects": [
+    {
+      "code": "CS501",
+      "name": "Theory of Computation",
+      "faculty": "Prof. A. Kulkarni",
+      "totalClasses": 52,
+      "attended": 38,
+      "type": "Theory"
+    },
+    {
+      "code": "CS502",
+      "name": "Database Management Systems",
+      "faculty": "Prof. S. Mehta",
+      "totalClasses": 48,
+      "attended": 44,
+      "type": "Theory"
+    },
+    {
+      "code": "CS503",
+      "name": "Computer Networks",
+      "faculty": "Prof. R. Joshi",
+      "totalClasses": 50,
+      "attended": 35,
+      "type": "Theory"
+    },
+    {
+      "code": "CS504",
+      "name": "Operating Systems",
+      "faculty": "Prof. P. Desai",
+      "totalClasses": 46,
+      "attended": 46,
+      "type": "Theory"
+    },
+    {
+      "code": "CS551",
+      "name": "DBMS Laboratory",
+      "faculty": "Prof. S. Mehta",
+      "totalClasses": 24,
+      "attended": 16,
+      "type": "Practical"
+    },
+    {
+      "code": "CS552",
+      "name": "CN Laboratory",
+      "faculty": "Prof. R. Joshi",
+      "totalClasses": 22,
+      "attended": 20,
+      "type": "Practical"
+    },
+    {
+      "code": "HS501",
+      "name": "Engineering Economics",
+      "faculty": "Prof. N. Patil",
+      "totalClasses": 40,
+      "attended": 28,
+      "type": "Theory"
+    }
+  ],
+  "summary": {
+    "totalClassesHeld": 282,
+    "totalClassesAttended": 227,
+    "overallPercentage": 80.5
+  }
+}

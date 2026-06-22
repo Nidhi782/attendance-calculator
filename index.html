@@ -40,6 +40,43 @@
       <p class="hero-sub">Stop guessing. Get your exact bunk budget — or your attendance rescue plan — in seconds.</p>
     </section>
 
+    <!-- ── COLLEGE PORTAL BANNER ── -->
+    <div class="portal-banner" id="portal-banner">
+      <div class="portal-banner-left">
+        <span class="portal-icon">🏛️</span>
+        <div>
+          <div class="portal-banner-title">College Portal Sync</div>
+          <div class="portal-banner-sub">Simulate fetching live data from your college ERP / backend</div>
+        </div>
+      </div>
+      <button class="portal-fetch-btn" id="portal-fetch-btn" onclick="fetchCollegeData()">⬇ Load Sample Data</button>
+    </div>
+
+    <!-- Fetch Status -->
+    <div class="fetch-status" id="fetch-status" style="display:none;"></div>
+
+    <!-- Student Profile Card (shown after fetch) -->
+    <div class="student-profile-card" id="student-profile-card" style="display:none;">
+      <div class="profile-header">
+        <div class="profile-avatar" id="profile-avatar">RS</div>
+        <div class="profile-info">
+          <div class="profile-name" id="profile-name">—</div>
+          <div class="profile-meta" id="profile-meta">—</div>
+        </div>
+        <div class="profile-overall">
+          <div class="profile-pct" id="profile-pct">—</div>
+          <div class="profile-pct-label">Overall</div>
+        </div>
+      </div>
+      <div class="profile-tags" id="profile-tags"></div>
+      <div class="profile-policy" id="profile-policy"></div>
+      <div class="profile-actions">
+        <button class="profile-action-btn" onclick="applyToQuickCheck()">📊 Load Overall → Quick Check</button>
+        <button class="profile-action-btn" onclick="applyToSubjects()">📚 Load All Subjects → Tracker</button>
+        <button class="profile-clear-btn" onclick="clearPortalData()">✕ Clear</button>
+      </div>
+    </div>
+
     <!-- ── TABS ── -->
     <div class="tab-bar" role="tablist">
       <button class="tab-btn active" id="tab-quick" role="tab" aria-selected="true" onclick="switchTab('quick')">⚡ Quick Check</button>
@@ -154,7 +191,10 @@
 
       <div class="subjects-toolbar">
         <p class="subjects-hint">Track each subject individually. Colour changes based on your threshold.</p>
-        <button class="add-subject-btn" id="add-subject-btn" onclick="addSubject()">+ Add Subject</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="add-subject-btn" id="add-subject-btn" onclick="addSubject()">+ Add Subject</button>
+          <button class="add-subject-btn" style="border-style:solid;color:var(--accent-2);" onclick="fetchCollegeData().then(()=>applyToSubjects())" id="import-subjects-btn">⬇ Import from Portal</button>
+        </div>
       </div>
 
       <div class="subjects-list" id="subjects-list"></div>
