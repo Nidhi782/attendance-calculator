@@ -180,6 +180,5 @@ MIT — free to use, modify, and deploy.
 ---
 
 <div align="center">
-  Made with ❤️ using <strong>Google Antigravity</strong> + <strong>Claude Sonnet 4.6</strong><br/>
   <a href="https://digitalheroesco.com">Built for Digital Heroes</a>
 </div>
